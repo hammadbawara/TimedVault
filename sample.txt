@@ -1,0 +1,22 @@
+This is a sample text file for testing the TimedVault File Time Locker.
+
+You can use this file to test the locking and unlocking functionality.
+
+Try locking this file with different schedules:
+
+1. All week, 9 AM to 5 PM:
+   python file_time_locker.py -l sample.txt --title sample --set-week "09:00-17:00"
+
+2. Weekdays only:
+   python file_time_locker.py -l sample.txt --title sample -s "mon:09:00-17:00;tue:09:00-17:00;wed:09:00-17:00;thu:09:00-17:00;fri:09:00-17:00"
+
+3. With a 5-minute delay:
+   python file_time_locker.py -l sample.txt --title sample --set-week "09:00-17:00" --delay 5m
+
+4. Using schedule file:
+   python file_time_locker.py -l sample.txt --title sample -S example_schedule.json
+
+After locking, try viewing the file:
+   python file_time_locker.py -v sample
+
+Remember: The file will only unlock during the scheduled times!
